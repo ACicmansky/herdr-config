@@ -10,11 +10,15 @@
   - Installed `leaf` terminal markdown viewer in both Windows and WSL.
   - Built and committed [`tools/leaf-launcher`](file:///C:/Users/Andrej/.config/herdr-app/tools/leaf-launcher) (`LeafLauncher.cs` and automated installer `setup-leaf.ps1`).
   - Fixed WSL UNC path conversion (`\\wsl.localhost\Ubuntu\...` -> `/home/...`).
-  - Clicking any `.md` link in Herdr now splits a new panel to the right inside Herdr running `leaf` with the target file.
-  - Exiting `leaf` (<kbd>q</kbd> or <kbd>Esc</kbd>) automatically closes the split panel.
+  - Clicking any `.md` link in Herdr now opens a new tab inside Herdr running `leaf` with the target file (named after the `.md` file).
+  - Exiting `leaf` (<kbd>q</kbd> or <kbd>Esc</kbd>) automatically closes the tab.
   - Gracefully falls back to Windows Terminal if Herdr is not currently open.
   - Created directory symlinks `C:\home` -> `\\wsl.localhost\Ubuntu\home` and `C:\mnt\c` -> `C:\`.
   - Configured global Antigravity rules in `~/.gemini/GEMINI.md` across Windows and WSL for Windows-compatible URI output (`file://wsl.localhost/Ubuntu/...` or `file:///C:/home/...`).
+
+- **Community Skins Installed (2026-11-24)**:
+  - Installed `neon-borough`, `polyflow-city`, `synthwave-84`, `World-of-Codecraft`, `night-city`, and `violet-ember` (layouts, themes, and 41 mods) with zero naming collisions against existing `personal` / `herdr-agy` setups.
+  - Verified all 41 mods pass `herdr-app check` and live layout switching produces 0 errors.
 
 - **Sound Mod & Library Integration**:
   - Imported and activated `mods/sound-library` and `mods/personal-chrome` from `updates.bundle`.

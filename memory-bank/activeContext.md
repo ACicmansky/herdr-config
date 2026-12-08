@@ -1,6 +1,7 @@
 # Active Context
 
 ## Current Focus
+- Updated [`LeafLauncher.cs`](file:///C:/Users/Andrej/.config/herdr-app/tools/leaf-launcher/LeafLauncher.cs) so clicking `.md` links opens `leaf` in a **new Herdr tab** (`herdr-app do tab.new --name "<filename>" --argv '["leaf", "<path>"]'`) instead of a right split pane (`pane.split`), and rebuilt [`LeafLauncher.exe`](file:///C:/Users/Andrej/bin/LeafLauncher.exe) via [`setup-leaf.ps1`](file:///C:/Users/Andrej/.config/herdr-app/tools/leaf-launcher/setup-leaf.ps1).
 - Added a Firstmate Worker Pane Indicator in [`mods/agy-status/`](file:///C:/Users/Andrej/.config/herdr-app/mods/agy-status/main.js):
   - Extracted pure, unit-tested worker detection helpers in `mods/agy-status/worker.js` (`resolveActiveContext`, `detectWorkerContext`, `extractWorkerTaskName`) matching Firstmate's verified Herdr signals (`fm-*` / `*-fm-*` space and tab IDs, `pane.branch` `fm/*` branches without `space.branch` cross-tab leakage, `herdr.tab`/`herdr.space` labels, `fm-*` / `fm/*` titles/names with status-glyph prefix stripping, `firstmate-*` app names, and `.treehouse/` worktree paths). Isolates standalone peeks and `terminal.show` replacements to the shown terminal/agent (clearing underlying `space`/`tab`/`pane` and, for `terminal.show`, `focused.cwd`) so worker peeks/replacements are flagged while primary Firstmate sessions (`Firstmate` / `Captain quarters` / `antigravity`), non-worker peeks/replacements, mod/unfocused panes, and ordinary terminals stay unflagged.
   - Updated `mods/agy-status/main.js` to show a prominent amber/warning `WORKER · reply in Firstmate` badge pill (with worker task tooltip) when the focused target belongs to a Firstmate worker, truncating long branch names (`max_w(180)` with tooltip) and pinning status-bar controls (`flex_none()`) to prevent overflow while preserving all Antigravity quota bars, popup, refresh, and theme styling. Guarded `init()` startup refresh with `checking()` for clean `herdr-app check` runs.
@@ -19,7 +20,7 @@
   - Committed `tools/leaf-launcher/` (`LeafLauncher.cs` and `setup-leaf.ps1`) to git for instant deployment across machines.
 
 ## Recent Changes
-- Configured `.md` files to open directly as an in-app split panel in Herdr running `leaf` (terminal markdown viewer) via [`LeafLauncher.exe`](file:///C:/Users/Andrej/bin/LeafLauncher.exe).
+- Configured `.md` files to open directly as a new tab in Herdr running `leaf` (terminal markdown viewer) via [`LeafLauncher.exe`](file:///C:/Users/Andrej/bin/LeafLauncher.exe).
 - Set up Windows OpenSSH Server automation (`setup-ssh.ps1`, `Install-OpenSSH.bat`) for Android Tailscale companion app.
 - Registered `.md` handler in registry to open in `leaf` via `LeafLauncher.exe`.
 - Created filesystem symlinks for WSL path resolution (`C:\home`, `C:\mnt\c`).

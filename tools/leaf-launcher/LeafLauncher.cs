@@ -47,7 +47,7 @@ class Program
             raw = Uri.UnescapeDataString(raw);
             Log("Unescaped to: " + raw);
 
-            // Try opening inside Herdr as a split pane first
+            // Try opening inside Herdr as a new tab first
             bool openedInHerdr = TryOpenInHerdr(raw);
             Log("openedInHerdr result: " + openedInHerdr);
             if (!openedInHerdr)
@@ -116,29 +116,38 @@ class Program
                 Log("targetPath: " + targetPath);
 
                 // Escape for argv JSON
+                string fileName = Path.GetFileName(targetPath.TrimEnd('/', '\\'));
                 string escapedPath = targetPath.Replace("\\", "\\\\").Replace("\"", "\\\"");
 
-                ProcessStartInfo psiSplit = new ProcessStartInfo();
-                psiSplit.FileName = herdrPath;
-                psiSplit.Arguments = string.Format("do pane.split --direction right --argv \"[\\\"leaf\\\", \\\"{0}\\\"]\"", escapedPath);
-                psiSplit.UseShellExecute = false;
-                psiSplit.RedirectStandardOutput = true;
-                psiSplit.RedirectStandardError = false;
-                psiSplit.CreateNoWindow = true;
-
-                Log("Running: " + psiSplit.FileName + " " + psiSplit.Arguments);
-
-                using (Process pSplit = Process.Start(psiSplit))
+                ProcessStartInfo psiTab = new ProcessStartInfo();
+                psiTab.FileName = herdrPath;
+                if (!string.IsNullOrEmpty(fileName))
                 {
-                    if (pSplit == null)
+                    string escapedName = fileName.Replace("\\", "\\\\").Replace("\"", "\\\"");
+                    psiTab.Arguments = string.Format("do tab.new --name \"{0}\" --argv \"[\\\"leaf\\\", \\\"{1}\\\"]\"", escapedName, escapedPath);
+                }
+                else
+                {
+                    psiTab.Arguments = string.Format("do tab.new --argv \"[\\\"leaf\\\", \\\"{0}\\\"]\"", escapedPath);
+                }
+                psiTab.UseShellExecute = false;
+                psiTab.RedirectStandardOutput = true;
+                psiTab.RedirectStandardError = false;
+                psiTab.CreateNoWindow = true;
+
+                Log("Running: " + psiTab.FileName + " " + psiTab.Arguments);
+
+                using (Process pTab = Process.Start(psiTab))
+                {
+                    if (pTab == null)
                     {
-                        Log("pSplit is null");
+                        Log("pTab is null");
                         return false;
                     }
-                    string res = pSplit.StandardOutput.ReadToEnd();
-                    pSplit.WaitForExit(3000);
-                    Log(string.Format("Split exit {0}, res: {1}", pSplit.ExitCode, res.Trim()));
-                    return pSplit.ExitCode == 0 && res.Contains("\"pane\"");
+                    string res = pTab.StandardOutput.ReadToEnd();
+                    pTab.WaitForExit(3000);
+                    Log(string.Format("Tab exit {0}, res: {1}", pTab.ExitCode, res.Trim()));
+                    return pTab.ExitCode == 0 && (res.Contains("\"tab\"") || res.Contains("\"terminal\""));
                 }
             }
         }
